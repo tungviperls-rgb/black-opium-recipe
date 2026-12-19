@@ -61,7 +61,7 @@ Clarity 10 (total 100).
 13. **Natural absolutes/CO2** — vanilla absolute, coffee CO2, jasmine
     absolute instead of FOs. Closer to raw materials, but costly, viscous,
     harder to weigh at 0.01g steps, and allergen/IFRA paperwork is murkier
-    for a first-timer. 36/21/14/6 = **77**.
+    for a beginner. 36/21/14/6 = **77**.
 14. **Water/glycerin fixative** — add 0.60g distilled water + glycerin for
     longevity. Risks clouding and separation in a high-alcohol EDP and
     dilutes the 18% claim; no longevity evidence at this dose.
