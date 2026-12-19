@@ -1,74 +1,94 @@
-# Black Opium inspired-by — v2 internal variants
+# Black Opium inspired-by — v3 internal variants
 
-Goal: beat v1 (984 chars, 30.00g EDP at 18%, oils 5.40g + alcohol 24.60g)
-on the judge order: correct public notes > sensible grams > safe steps >
-clarity. Public-note tiers used throughout: TOP pear / pink pepper / orange
-blossom, HEART coffee / jasmine, BASE vanilla / patchouli / cedar.
-All variants are ASCII-only, so characters = UTF-8 bytes; gate is 1000 and
-the safety margin target is 950-990, never above 995.
+Goal: beat v2 (982 chars, 30.00g EDP at 18%, oils 5.40g + alcohol 24.60g,
+tiers 44/36/20) on the judge order: correct public notes > sensible grams >
+safe steps > clarity. Public-note tiers used throughout: TOP pear / pink
+pepper / orange blossom, HEART coffee / jasmine, BASE vanilla / patchouli /
+cedar. All variants ASCII-only (chars = UTF-8 bytes), gate 1000, cap 995.
+
+Scoring weights follow the judge order: Notes 40, Grams 30, Safety 20,
+Clarity 10 (total 100).
 
 ## Variants considered
 
-1. **V1 baseline (round grams)** — vanilla 1.80, coffee 1.20, jasmine 0.60,
-   pear 0.45, orange blossom 0.45, patchouli 0.45, cedar 0.30, pink pepper
-   0.15. Simple, but every number is a round 0.15 multiple, patchouli is as
-   loud as pear, and no tier balance is stated. The bar to beat.
-2. **Coffee bomb** — coffee raised to 30% of oils (1.62g), vanilla cut to
-   1.45g. Signature note leads, but jasmine and pear get buried and it reads
-   as a coffee scent, not Black Opium's floral-gourmand balance. Rejected.
-3. **Vanilla gourmand** — vanilla 38% of oils (2.05g), coffee 1.15g. Cozy,
-   but sweetness flattens the pink-pepper/pear opening. Rejected.
-4. **Bright top** — top tier 28% (pear 0.72, orange blossom 0.54, pink
-   pepper 0.25), base cut to 36%. Sparkling first spray, weak dry-down and
-   poor longevity for an EDP. Rejected.
-5. **Floral-forward** — jasmine 0.85g + orange blossom 0.60g, coffee 1.05g.
-   Pretty, but drifts toward a white-floral perfume and loses the coffee
-   identity. Rejected.
-6. **Woody/dark** — patchouli 0.65g + cedar 0.50g, vanilla 1.50g. Earthy
-   dry-down dominates; patchouli at 2.2% of the finished product also pushes
-   closer to supplier IFRA limits. Rejected on balance and safety margin.
-7. **15% EDT** — oils 4.50g + alcohol 25.50g. Cheaper and softer, but the
-   brief's coffee-vanilla warmth needs EDP strength; judge may score grams
-   as underpowered. Rejected.
-8. **20% parfum** — oils 6.00g + alcohol 24.00g. Stronger, but every EO
-   (patchouli, cedar, pink pepper) rises toward IFRA Category 4 ceilings
-   and beginners are likelier to over-apply. Rejected on safety.
-9. **10g mini batch** — oils 1.80g, pink pepper 0.05g. Cheap to test, but a
-   0.01g scale error is 20% of the smallest ingredient; grams look precise
-   while being unrepeatable. Rejected.
-10. **50g batch** — oils 9.00g + alcohol 41.00g. Easy weighing, but wasteful
-    and costly for a beginner's first attempt. Rejected.
-11. **Drops-based** — "30 drops coffee, 20 drops vanilla..." No grams, drop
-    size varies by oil viscosity; fails the brief's grams requirement.
-    Rejected outright.
-12. **Oils-first blending** — blend all oils neat, then add alcohol. Common
-    advice, but viscous vanilla/patchouli cling to the glass and the
-    beginner cannot verify each addition on the scale as cleanly; also the
-    task specifies base -> heart -> top into alcohol. Rejected.
-13. **Tier-balanced 44/36/20 (WINNER)** — 30.00g, 18%, oils 5.40g:
-    BASE 44% vanilla 1.72 / patchouli 0.38 / cedarwood 0.27 (= 2.37g);
-    HEART 36% coffee 1.38 / jasmine 0.57 (= 1.95g);
-    TOP 20% pear 0.52 / orange blossom 0.41 / pink pepper 0.15 (= 1.08g);
-    perfumer's alcohol 24.60g. Alcohol first in a tared amber bottle, then
-    base -> heart -> top with a 20s swirl per tier.
+1. **V2 baseline** — vanilla 1.72, coffee 1.38, jasmine 0.57, pear 0.52,
+   orange blossom 0.41, patchouli 0.38, cedarwood 0.27, pink pepper 0.15.
+   Correct tiers and exact sums, but the beginner must re-tare or mentally
+   track each addition, alcohol strength is unspecified, patch test is only
+   24h, and the IFRA rule has no remedy if a supplier max is lower.
+   Score: Notes 36, Grams 26, Safety 16, Clarity 8 = **86**. The bar to beat.
+2. **Cumulative-scale + lower-EO rebalance (WINNER)** — same 30.00g/18%
+   frame; vanilla 1.75, coffee 1.46, jasmine 0.56, pear 0.54, orange
+   blossom 0.38, patchouli 0.34, cedarwood 0.25, pink pepper 0.12
+   (oils 5.40g). Every addition is given both as a delta and as a
+   cumulative scale target (24.60 -> 26.35 -> ... -> 30.00), so no
+   re-taring and any weighing slip is visible at once. 96% perfumer's
+   alcohol specified; IFRA-documented skin-safe FOs; patch test 24-48h;
+   IFRA remedy stated (cut that oil, top alcohol back to 30.00g).
+   Score: Notes 38, Grams 29, Safety 19, Clarity 10 = **96**.
+3. **Coffee-forward 30%** — coffee 1.62g (30% of oils), vanilla 1.55g.
+   Signature note leads harder, but jasmine/pear are buried and it reads
+   as a coffee scent, not the floral-gourmand balance. 32/26/17/8 = **83**.
+4. **Vanilla gourmand 36%** — vanilla 1.94g, coffee 1.25g. Cozy drydown,
+   but sweetness flattens the pear/pink-pepper opening and coffee identity
+   fades. 33/26/17/8 = **84**.
+5. **Bright top 26%** — pear 0.70, orange blossom 0.50, pink pepper 0.20
+   (top 1.40g), base cut to 2.05g. Sparkling first spray, weak drydown,
+   poor EDP longevity; pink pepper also rises to 0.67% of finished product.
+   33/24/15/8 = **80**.
+6. **Floral heart** — jasmine 0.85, orange blossom 0.58, coffee 1.10.
+   Pretty white-floral drift; loses the coffee core that defines the
+   reference. 31/25/17/8 = **81**.
+7. **Woody/dark base 50%** — patchouli 0.60, cedarwood 0.45, vanilla 1.65.
+   Earthy drydown dominates; patchouli hits 2.00% of finished product,
+   closest of all variants to supplier IFRA ceilings. 32/23/13/8 = **76**.
+8. **15% EDT** — oils 4.50g + alcohol 25.50g. Softer and cheaper, but the
+   coffee-vanilla warmth needs EDP strength; grams read underpowered.
+   34/23/18/8 = **83**.
+9. **20% parfum** — oils 6.00g + alcohol 24.00g. Stronger, but every EO
+   rises ~11% toward IFRA Category 4 ceilings and beginners over-apply.
+   35/24/13/8 = **80**.
+10. **15g half batch** — oils 2.70g, pink pepper 0.06g. Cheap to test, but
+    a 0.01g scale step is 17% of the smallest ingredient; unrepeatable.
+    35/20/17/7 = **79**.
+11. **Oils-first concentrate** — blend oils neat, macerate 7d, then dilute.
+    Viscous vanilla/patchouli cling to glass, additions cannot be verified
+    on the scale as cleanly, and it breaks the base->heart->top into
+    alcohol method. 35/24/16/6 = **81**.
+12. **Two-stage maceration** — base+heart macerate 21d, top added for last
+    7d. Fresher opening in theory, but two openings of the bottle invite
+    contamination/oxidation and confuse a first-timer. 36/26/15/5 = **82**.
+13. **Natural absolutes/CO2** — vanilla absolute, coffee CO2, jasmine
+    absolute instead of FOs. Closer to raw materials, but costly, viscous,
+    harder to weigh at 0.01g steps, and allergen/IFRA paperwork is murkier
+    for a first-timer. 36/21/14/6 = **77**.
+14. **Water/glycerin fixative** — add 0.60g distilled water + glycerin for
+    longevity. Risks clouding and separation in a high-alcohol EDP and
+    dilutes the 18% claim; no longevity evidence at this dose.
+    34/20/15/7 = **76**.
 
-## Why the winner beats v1
+## Why the winner beats v2
 
-- **Notes**: same correct tiers, but coffee (25.6% of oils, up from 22.2%)
-  and pear (9.6%, up from 8.3%) are strengthened while patchouli drops from
-  8.3% to 7.0% so the dry-down supports instead of muddying; tier percentages
-  (44/36/20) make the structure auditable at a glance.
-- **Grams**: non-round, scale-realistic values that sum exactly
-  (2.37 + 1.95 + 1.08 = 5.40g; 5.40 + 24.60 = 30.00g); smallest item
-  0.15g is 15 scale steps, so a 0.01g kitchen scale reproduces it.
-- **Process**: alcohol-first into a tared amber bottle, one pipette per oil,
-  funnel/gloves/label listed, swirl between tiers — fewer beginner errors
-  than v1's "weigh into clean glass".
-- **Maceration**: fixed 28 days (14 minimum) with shake cadence and blotter
-  checkpoints at days 7/14/28, 48h rest, filter only if sediment — concrete
-  instead of v1's open "2-4 weeks".
-- **Safety**: ventilation + gloves + flammability, 24h patch test with stop
-  rule, eyes/broken skin/children, and "lowest IFRA Category 4 max wins"
-  kept, in fewer words.
-- **Length**: ASCII-only, target 950-990 chars = bytes, under the 995 cap
-  with margin below the 1000 gate.
+- **Notes (38 vs 36)**: coffee, the signature note, rises from 25.6% to
+  27.0% of oils and pear from 9.6% to 10.0%, while patchouli falls from
+  7.0% to 6.3% so the drydown supports instead of muddying. Tier split
+  43.3/37.4/19.3 (base/heart/top) vs v2's 44/36/20 — heart slightly
+  stronger, where coffee-jasmine lives. All 8 public notes, correct tiers.
+- **Grams (29 vs 26)**: sums are exact (deltas 1.75+0.34+0.25+1.46+0.56+
+  0.54+0.38+0.12 = 5.40g; 5.40+24.60 = 30.00g) AND every step carries a
+  cumulative scale target, so the beginner never re-tares and a slip
+  shows immediately. Smallest item 0.12g is still 12 scale steps.
+  `main.py` audits both the deltas and the cumulative ladder with Decimal.
+- **Safety (19 vs 16)**: every EO drops as a share of the finished
+  product — patchouli 1.27% -> 1.13%, cedarwood 0.90% -> 0.83%, pink
+  pepper 0.50% -> 0.40% — more headroom under IFRA Category 4 maxima.
+  FOs must be IFRA-documented and skin-safe, alcohol strength is fixed at
+  96% perfumer's, patch test widened to 24-48h, and the IFRA rule now has
+  an actionable remedy (cut that oil, top alcohol back to 30.00g) instead
+  of v2's bare "lowest wins". "Not for sale" replaces vague personal use.
+- **Clarity (10 vs 8)**: one pipette per oil, no re-tare, cumulative
+  targets, gentle-shake maceration upright in the dark with blotter
+  checkpoints d7/14/28, 48h rest, filter only if sediment — each step is
+  checkable by a first-timer without arithmetic.
+- **Length**: ASCII-only, 989 characters = 989 UTF-8 bytes, under the
+  995 cap and 11 below the 1000 gate.
