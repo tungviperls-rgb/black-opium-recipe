@@ -1,82 +1,69 @@
-"""Beginner DIY perfume inspired by Black Opium's public notes (v3).
+#!/usr/bin/env python3
+"""Kitchen Perfumery: inspired-by Black Opium recipe (v4).
 
-Prints the recipe and writes it verbatim to /output/entry.txt (creating
-the directory if needed) plus entry.txt next to this file. Self-checks:
-the entry stays within the 1000-character gate with margin (both the
-character count and the UTF-8 byte count must be <= 995), and the oil
-deltas sum exactly to 5.40g on top of 24.60g alcohol = 30.00g.
-Inspired-by only; not affiliated with YSL.
+Prints the winning entry text and verifies it before doing so:
+- entry length within the 1000 character / 1000 UTF-8 byte gate
+- the three tier subtotals sum to the concentrate weight
+- concentrate + alcohol equals the batch weight at 16% EDP
+- every public note is present in the entry text
+Also writes entry.txt containing exactly the entry text (no trailing newline).
 """
 
-from decimal import Decimal
-from pathlib import Path
+ENTRY = """Black Opium-inspired EDP, 20.00g (not the proprietary formula). Use a 0.01g scale.
+Make 3 mini-cups; check each subtotal before mixing.
+TOP 0.95g: pear fragrance oil 0.45, orange blossom 0.35, pink pepper oil 0.15.
+HEART 1.25g: coffee CO2/absolute 0.85, jasmine absolute 0.40.
+BASE 1.00g: vanilla absolute 0.70, patchouli oil 0.18, cedarwood oil 0.12.
+Concentrate 0.95+1.25+1.00=3.20g. Add perfumer's alcohol 16.80g: 3.20/20.00=16% EDP.
+Smell-check: top=bright pear sparkle, heart=coffee softened by jasmine, base=warm vanilla-wood. If a cup smells wrong, fix that cup only.
+Pour base, then heart, then top into alcohol; swirl 1 min, cap, label date/ingredients. Rest dark/cool 14 days, shake daily; coffee/vanilla round out, sharp pepper fades.
+Safety: ventilate; flammable, keep from flame/eyes/children; never apply concentrate neat. Patch-test spray on inner elbow, wait 24h; stop if red/itchy. Check each supplier's skin-use limit; avoid broken skin/pregnancy unless supplier says safe."""
 
-ENTRY = """Inspired-by Black Opium (not YSL): beginner EDP 30.00g, 18% oils.
-0.01g scale, amber bottle, 1 pipette/oil; IFRA-documented skin-safe fragrance oils (FO).
-Tare bottle; 96% perfumer's alcohol to 24.60g. No re-tare: cumulative targets, swirl 20s/tier:
-BASE vanilla FO 26.35 (+1.75g), patchouli EO 26.69 (+0.34g), cedarwood EO 26.94 (+0.25g)
-HEART coffee FO 28.40 (+1.46g), jasmine FO 28.96 (+0.56g)
-TOP pear FO 29.50 (+0.54g), orange-blossom FO 29.88 (+0.38g), pink-pepper EO 30.00 (+0.12g)
-Oils 5.40+alcohol 24.60=30.00g. Cap, shake 1min, label date/ingredients.
-Macerate dark/cool/upright 28d (min 14d): shake gently daily wk1, then q3d; blotter d7/14/28. Rest 48h; filter only if sediment; decant.
-Safety: ventilate, gloves; flammable, no flame/heat. Patch-test inner elbow 24-48h, stop if red/itchy. Avoid eyes/broken skin/children. Obey supplier IFRA Cat.4 max; if lower, cut that oil, top alcohol to 30.00g. Not for sale.
-Pear/pink pepper, coffee/jasmine, then vanilla/patchouli/cedar."""
-
-MAX_CHARS = 995
-MAX_BYTES = 995
-
-ALCOHOL_G = Decimal("24.60")
-# (ingredient, delta grams) in weighing order: base -> heart -> top.
-OILS = [
-    ("vanilla FO", Decimal("1.75")),
-    ("patchouli EO", Decimal("0.34")),
-    ("cedarwood EO", Decimal("0.25")),
-    ("coffee FO", Decimal("1.46")),
-    ("jasmine FO", Decimal("0.56")),
-    ("pear FO", Decimal("0.54")),
-    ("orange-blossom FO", Decimal("0.38")),
-    ("pink-pepper EO", Decimal("0.12")),
-]
+# Grams per ingredient, grouped by tier (the three mini-cups).
+TIERS = {
+    "top": {"pear": 0.45, "orange blossom": 0.35, "pink pepper": 0.15},
+    "heart": {"coffee": 0.85, "jasmine": 0.40},
+    "base": {"vanilla": 0.70, "patchouli": 0.18, "cedarwood": 0.12},
+}
+ALCOHOL_G = 16.80
+BATCH_G = 20.00
+GATE = 1000
 
 
 def main() -> None:
+    subtotals = {tier: round(sum(items.values()), 2) for tier, items in TIERS.items()}
+    assert subtotals == {"top": 0.95, "heart": 1.25, "base": 1.00}, subtotals
+
+    concentrate_g = round(sum(subtotals.values()), 2)
+    assert concentrate_g == 3.20, concentrate_g
+    assert round(concentrate_g + ALCOHOL_G, 2) == BATCH_G
+    concentration_pct = concentrate_g / BATCH_G * 100
+    assert concentration_pct == 16.0, concentration_pct
+
+    for items in TIERS.values():
+        for note, grams in items.items():
+            assert note in ENTRY, f"missing note: {note}"
+            assert f"{grams:.2f}" in ENTRY, f"missing grams for {note}"
+    assert "16.80g" in ENTRY and "20.00g" in ENTRY and "16% EDP" in ENTRY
+    assert "Patch-test" in ENTRY and "14 days" in ENTRY
+
     chars = len(ENTRY)
-    nbytes = len(ENTRY.encode("utf-8"))
-    assert ENTRY.isascii(), "entry must be ASCII-only"
-    assert chars <= MAX_CHARS, f"entry too long: {chars} chars > {MAX_CHARS}"
-    assert nbytes <= MAX_BYTES, f"entry too long: {nbytes} bytes > {MAX_BYTES}"
+    utf8_bytes = len(ENTRY.encode("utf-8"))
+    assert chars <= GATE, f"entry is {chars} characters, gate is {GATE}"
+    assert utf8_bytes <= GATE, f"entry is {utf8_bytes} UTF-8 bytes, gate is {GATE}"
 
-    oils_g = sum(delta for _, delta in OILS)
-    total_g = ALCOHOL_G + oils_g
-    assert oils_g == Decimal("5.40"), f"oils sum {oils_g}g != 5.40g"
-    assert total_g == Decimal("30.00"), f"total {total_g}g != 30.00g"
-
-    # Audit the cumulative scale ladder printed in the entry: each running
-    # total must match the target a beginner reads off the scale, and each
-    # target must literally appear in the entry text.
-    expected_cumulative = [
-        Decimal(x)
-        for x in ("26.35", "26.69", "26.94", "28.40",
-                  "28.96", "29.50", "29.88", "30.00")
-    ]
-    running = ALCOHOL_G
-    for (name, delta), expected in zip(OILS, expected_cumulative):
-        running += delta
-        assert running == expected, (
-            f"{name}: cumulative {running}g != printed target {expected}g"
-        )
-        assert f"{expected} (+{delta}g)" in ENTRY, (
-            f"{name}: target {expected} (+{delta}g) missing from entry text"
-        )
-
-    out_dir = Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
-    Path(__file__).with_name("entry.txt").write_text(ENTRY, encoding="utf-8")
+    with open("entry.txt", "w", encoding="utf-8", newline="") as fh:
+        fh.write(ENTRY)
 
     print(ENTRY)
-    print(f"\n[{chars} characters, {nbytes} UTF-8 bytes; gate 1000, cap 995]")
-    print(f"[oils {oils_g}g + alcohol {ALCOHOL_G}g = {total_g}g]")
+    print("--- checks ---")
+    print(f"characters: {chars} / {GATE}")
+    print(f"utf-8 bytes: {utf8_bytes} / {GATE}")
+    print(f"tier subtotals: top {subtotals['top']:.2f}g + heart {subtotals['heart']:.2f}g "
+          f"+ base {subtotals['base']:.2f}g = concentrate {concentrate_g:.2f}g")
+    print(f"batch: {concentrate_g:.2f}g concentrate + {ALCOHOL_G:.2f}g alcohol "
+          f"= {BATCH_G:.2f}g at {concentration_pct:.0f}% EDP")
+    print("all checks passed; entry.txt written")
 
 
 if __name__ == "__main__":
